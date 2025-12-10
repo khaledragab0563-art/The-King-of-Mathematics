@@ -1,0 +1,52 @@
+/* Universal selector */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+#card {
+    width: 300px;
+    background-color: #c0efc9;
+    margin: 100px auto;
+    padding: 20px;
+    border: 2px solid #ff0000;
+    border-radius: 10px;
+    text-align: center;
+}
+
+
+.photo {
+    width: 120px;
+    border-radius: 50%;
+    border: 3px solid #0077ff;
+    margin-bottom: 15px;
+}
+
+.info h2 {
+    font-family: Arial, sans-serif;
+    font-size: 22px;
+    color: #222;
+}
+
+.job {
+    font-size: 16px;
+    color: #0077ff;
+    margin: 5px 0;
+}
+
+.desc {
+    line-height: 1.5;
+    color: lch(40.54% 36.53 150.63);
+    margin-bottom: 15px;
+}
+
+button[type="button"] {
+    padding: 10px 20px;
+    border: none;
+    background-color: #0077ff;
+    color: white;
+    cursor: pointer;
+    border-radius: 5px;
+}

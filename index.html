@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الملك في الرياضيات</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Cairo', sans-serif;
+            background: #f0f0f0;
+            overflow: hidden;
+        }
+
+        #loginPage {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: #003366;
+            color: white;
+            flex-direction: column;
+        }
+
+        #loginPage input {
+            padding: 10px;
+            margin: 5px;
+            border-radius: 5px;
+            border: none;
+            width: 200px;
+        }
+
+        #loginPage button {
+            padding: 10px 20px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        #loginMsg {
+            margin-top: 10px;
+            color: #ff8080;
+        }
+
+        body.loggedIn {
+            overflow: auto;
+        }
+
+        /* باقي تنسيقات الصفحة */
+        header {
+            background: url("https://images.unsplash.com/photo-1603575448360-1ec9cb9e6323") center/cover no-repeat;
+            padding: 80px 20px;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        header::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+        }
+
+        header h1 {
+            position: relative;
+            font-size: 48px;
+            z-index: 2;
+            font-weight: 700;
+        }
+
+        header p {
+            position: relative;
+            z-index: 2;
+            font-size: 20px;
+            margin-top: 10px;
+        }
+
+        nav {
+            background: #003366;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav button {
+            margin: 0 10px;
+            padding: 10px 25px;
+            font-size: 18px;
+            border: none;
+            background: #fff;
+            color: #003366;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        nav button:hover {
+            background: #00a6ff;
+            color: white;
+        }
+
+        .section {
+            display: none;
+            padding: 30px;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 25px;
+        }
+
+        .exercise input {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            margin-top: 10px;
+            border-radius: 6px;
+            border: 1px solid #aaa;
+        }
+
+        .exercise button {
+            margin-top: 10px;
+            padding: 10px 20px;
+            background: #003366;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .result {
+            margin-top: 10px;
+            font-weight: 700;
+        }
+
+        .bg-image {
+            width: 100%;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="loginPage" style="
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        height:100vh;
+        background: url('./photo/الخلفيه.webp') center/cover no-repeat;
+        color:white;
+        flex-direction:column;
+        backdrop-filter: blur(3px);
+    ">
+
+        <h1 style="background:rgba(0,0,0,0.5); padding:10px 20px; border-radius:10px;">تسجيل الدخول</h1>
+
+        <input type="text" id="username" placeholder="اسم المستخدم"
+            style="padding:10px; margin:5px; border-radius:5px; border:none; width:200px; background:rgba(255,255,255,0.8);">
+
+        <input type="password" id="password" placeholder="كلمة المرور"
+            style="padding:10px; margin:5px; border-radius:5px; border:none; width:200px; background:rgba(255,255,255,0.8);">
+
+        <button onclick="login()"
+            style="padding:10px 20px; margin-top:10px; border:none; border-radius:5px; cursor:pointer; background:#003366; color:white;">
+            دخول
+        </button>
+
+        <p id="loginMsg" style="margin-top:10px; color:#ff8080;"></p>
+    </div>
+
+
+    <!-- صفحة تسجيل الدخول -->
+    <div id="loginPage">
+        <h1>تسجيل الدخول</h1>
+        <input type="text" id="username" placeholder="اسم المستخدم">
+        <input type="password" id="password" placeholder="كلمة المرور">
+        <button onclick="login()">دخول</button>
+        <p id="loginMsg"></p>
+    </div>
+
+    <!-- محتوى الموقع -->
+    <div id="mainContent" style="display:none;">
+        <header>
+            <h1>منصة الملك في الرياضيات</h1>
+            <h2>مستر / رأفت فاروق الهواري</h2>
+            <p>أفضل شرح – أفضل تدريبات – للصفوف 1ث و2ث و3ث</p>
+        </header>
+
+        <nav>
+            <button onclick="showSection('grade1')">الصف الأول الثانوي</button>
+            <button onclick="showSection('grade2')">الصف الثاني الثانوي</button>
+            <button onclick="showSection('grade3')">الصف الثالث الثانوي</button>
+        </nav>
+
+        <!-- الصفوف -->
+        <section id="grade1" class="section">
+            <img class="bg-image" src="./photo/اولي ثانوي.webp" alt="">
+            <div class="card">
+                <h2>شرح الدرس</h2>
+                <p>جبر اولى ثانوى روعه #تاسيس</p>
+            </div>
+            <div class="card exercise">
+                <h2>تدريب</h2>
+                <p>احسب: 5 + 7</p>
+                <input id="g1q1" type="number">
+                <button onclick="check(1)">تحقق</button>
+                <p class="result" id="r1"></p>
+            </div>
+        </section>
+
+        <section id="grade2" class="section">
+            <img class="bg-image" src="./photo/الصف الثاني.webp" alt="">
+            <div class="card">
+                <h2>شرح الدرس</h2>
+                <p>في الصف الثاني الثانوي بنبدأ نخش على دروس أقوى زي التفاضل، التكامل، والدوال المتقدمة.</p>
+            </div>
+            <div class="card exercise">
+                <h2>تدريب</h2>
+                <p>أوجد مشتقة: x²</p>
+                <input id="g2q1" type="text">
+                <button onclick="check(2)">تحقق</button>
+                <p class="result" id="r2"></p>
+            </div>
+        </section>
+
+        <section id="grade3" class="section">
+            <img class="bg-image" src="./photo/الثالث الثانوي.webp" alt="">
+            <div class="card">
+                <h2>شرح الدرس</h2>
+                <p>السنة دي بنركز على التفاضل والتكامل المتقدم، واللوغاريتمات، والميكانيكا…</p>
+            </div>
+            <div class="card exercise">
+                <h2>تدريب</h2>
+                <p>أوجد ناتج: log(100)</p>
+                <input id="g3q1" type="number">
+                <button onclick="check(3)">تحقق</button>
+                <p class="result" id="r3"></p>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        const validUser = "admin";
+        const validPass = "12345";
+
+        function login() {
+            const user = document.getElementById('username').value.trim();
+            const pass = document.getElementById('password').value.trim();
+            const msg = document.getElementById('loginMsg');
+
+            if (user === validUser && pass === validPass) {
+                document.getElementById('loginPage').style.display = "none";
+                document.getElementById('mainContent').style.display = "block";
+                document.body.classList.add('loggedIn');
+            } else {
+                msg.textContent = "✖️ اسم المستخدم أو كلمة المرور خاطئة";
+            }
+        }
+
+        function showSection(id) {
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+        }
+
+        function check(q) {
+            if (q === 1) {
+                let ans = document.getElementById('g1q1').value;
+                document.getElementById('r1').textContent = ans == 12 ? "✔️ إجابة صحيحة" : "✖️ حاول مرة أخرى";
+            }
+            if (q === 2) {
+                let ans = document.getElementById('g2q1').value.trim();
+                document.getElementById('r2').textContent = (ans === "2x" || ans === "٢س") ? "✔️ ممتاز" : "✖️ المشتقة هي 2x";
+            }
+            if (q === 3) {
+                let ans = document.getElementById('g3q1').value;
+                document.getElementById('r3').textContent = ans == 2 ? "✔️ تمام" : "✖️ الناتج الصحيح هو 2";
+            }
+        }
+    </script>
+
+</body>
+
+</html>
